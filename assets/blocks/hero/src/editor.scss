@@ -1,19 +1,53 @@
 .blekitni-hero-editor {
-    min-height: 480px;
-    display: grid;
-    align-items: center;
-    padding: 56px;
-    color: #fff;
-    background: linear-gradient(rgba(0, 49, 112, .55), rgba(0, 49, 112, .72)), #075db2;
-    background-position: center;
-    background-size: cover;
+  min-height: 480px;
+  display: grid;
+  align-items: center;
+  padding: 56px;
+  color: #fff;
+  background: linear-gradient(rgba(0, 49, 112, 0.55), rgba(0, 49, 112, 0.72)), #075db2;
+  background-position: center;
+  background-size: cover;
 }
-.blekitni-hero-editor-content { max-width: 760px; }
-.blekitni-hero-editor-badge { margin-bottom: 16px; font-weight: 700; }
-.blekitni-hero-editor h1 { margin: 0; color: inherit; font-size: clamp(38px, 5vw, 72px); line-height: .95; }
-.blekitni-hero-editor-title-row { display: flex; gap: .35em; font-size: clamp(38px, 5vw, 72px); font-weight: 800; line-height: 1.05; }
-.blekitni-hero-editor-title-row strong { color: #507fff; }
-.blekitni-hero-editor p { max-width: 620px; font-size: 18px; line-height: 1.6; }
-.blekitni-hero-editor-button { display: inline-block; padding: 14px 22px; background: #fff; color: #075db2; font-weight: 700; }
-.blekitni-hero-editor-image-control { margin-bottom: 16px; }
-.blekitni-hero-editor-image-control img { display: block; width: 100%; margin-bottom: 8px; }
+.blekitni-hero-editor-content {
+  max-width: 760px;
+}
+.blekitni-hero-editor-badge {
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+.blekitni-hero-editor h1 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(38px, 5vw, 72px);
+  line-height: 0.95;
+}
+.blekitni-hero-editor-title-row {
+  display: flex;
+  gap: 0.35em;
+  font-size: clamp(38px, 5vw, 72px);
+  font-weight: 800;
+  line-height: 1.05;
+}
+.blekitni-hero-editor-title-row strong {
+  color: #507fff;
+}
+.blekitni-hero-editor p {
+  max-width: 620px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.blekitni-hero-editor-button {
+  display: inline-block;
+  padding: 14px 22px;
+  background: #fff;
+  color: #075db2;
+  font-weight: 700;
+}
+.blekitni-hero-editor-image-control {
+  margin-bottom: 16px;
+}
+.blekitni-hero-editor-image-control img {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+}

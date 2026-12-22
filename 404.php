@@ -10,7 +10,7 @@
                 Nie znaleziono strony
             </h1>
             <div class="breadcrumb">
-                <a href="<?php echo esc_url(home_url("/")); ?>">
+                <a href="<?php echo esc_url(home_url('/')); ?>">
                     Strona główna
                 </a>
             </div>
@@ -28,7 +28,7 @@
                         Podany adres URL jest niepoprawny, treść została usunięta lub zmieniono jej lokalizację.
                     </p>
                     <a
-                        href="<?php echo esc_url(home_url("/")); ?>"
+                        href="<?php echo esc_url(home_url('/')); ?>"
                         class="page-error-button"
                     >
                         Powrót do strony głównej

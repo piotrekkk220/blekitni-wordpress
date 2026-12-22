@@ -1,0 +1,8 @@
+node_modules/
+dist/
+assets/vendor/
+assets/blocks/**/build/
+package-lock.json
+assets/css/
+assets/js/
+assets/editor/

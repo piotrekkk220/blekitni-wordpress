@@ -17,7 +17,9 @@
   overflow: hidden;
   padding: 15px;
   min-height: 200px;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
 }
 .custom-trainer-link-wrapper:hover .custom-trainer-card {
   transform: translateY(-4px);

@@ -2,13 +2,13 @@
 <?php // Pobieranie zdjęcia wyróżniającego strony
 
 
-$page_thumbnail = get_the_post_thumbnail_url(get_the_ID(), "full");
+$page_thumbnail = get_the_post_thumbnail_url(get_the_ID(), 'full');
 if (!$page_thumbnail) {
     $page_thumbnail = blekitni_default_banner_image();
 }
 ?>
 <main id="main-content" tabindex="-1">
-    <?php if (!get_post_meta(get_queried_object_id(), "_blekitni_hide_banner", true)): ?>
+    <?php if (!get_post_meta(get_queried_object_id(), '_blekitni_hide_banner', true)): ?>
     <section class="page-hero" style="background-image:
         linear-gradient(
             to bottom,
@@ -20,12 +20,14 @@ if (!$page_thumbnail) {
         <div class="page-hero-container">
             <div class="page-badge">
                 <i class="fas fa-futbol"></i>
-                <?php echo esc_html(blekitni_page_text("badge","Błękitni Wejherowo")); ?>
+                <?php echo esc_html(blekitni_page_text('badge', 'Błękitni Wejherowo')); ?>
             </div>
             <h1 class="page-title">
-                <?php echo esc_html(blekitni_page_text("heading",get_the_title())); ?>
+                <?php echo esc_html(blekitni_page_text('heading', get_the_title())); ?>
             </h1>
-            <?php if (blekitni_page_text("lead", "")): ?><p class="page-banner-lead"><?php echo esc_html(blekitni_page_text("lead", "")); ?></p><?php endif; ?>
+            <?php if (blekitni_page_text('lead', '')): ?><p class="page-banner-lead"><?php echo esc_html(
+    blekitni_page_text('lead', ''),
+); ?></p><?php endif; ?>
             <div class="breadcrumb">
                 <a href="<?php echo home_url(); ?>">Strona główna</a>
                 <span>/</span>
@@ -51,4 +53,3 @@ if (!$page_thumbnail) {
     </section>
 </main>
 <?php get_footer(); ?>
-

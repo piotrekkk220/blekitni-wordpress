@@ -1,51 +1,50 @@
 <?php
-if (!defined("ABSPATH")) {
+if (!defined('ABSPATH')) {
     exit();
 }
-$slides = !empty($attributes["slides"]) ? $attributes["slides"] : [];
+$slides = !empty($attributes['slides']) ? $attributes['slides'] : [];
 if (!$slides) {
     return;
 }
 $template_uri = get_template_directory_uri();
 ?>
 <section <?php echo get_block_wrapper_attributes([
-    "class" => "projects-slider-section",
+    'class' => 'projects-slider-section',
 ]); ?> data-projects-slider>
 <div class="projects-slider">
 <?php foreach ($slides as $index => $slide):
 
-    $url = !empty($slide["buttonUrl"]) ? $slide["buttonUrl"] : "";
-    if (0 === strpos($url, "/")) {
+    $url = !empty($slide['buttonUrl']) ? $slide['buttonUrl'] : '';
+    if (0 === strpos($url, '/')) {
         $url = home_url($url);
     }
     ?>
-<article class="projects-slider-slide<?php echo 0 === $index
-    ? " active"
-    : ""; ?>">
-<?php if (!empty($slide["imageUrl"])): ?><img src="<?php echo esc_url(
-    $slide["imageUrl"],
-); ?>" alt="<?php echo esc_attr($slide["title"]); ?>" class="projects-slider-image" loading="<?php echo 0 === $index ? "eager" : "lazy"; ?>" decoding="async"<?php echo 0 === $index ? ' fetchpriority="high"' : ""; ?>><?php else: ?><div class="projects-slider-placeholder">Brak zdjęcia</div><?php endif; ?>
-<div class="projects-slider-content"><h2><?php echo esc_html(
-    $slide["title"],
-); ?></h2><p><?php echo esc_html($slide["text"]); ?></p><?php if (
-    $url
-): ?><a class="projects-slider-button" href="<?php echo esc_url(
+<article class="projects-slider-slide<?php echo 0 === $index ? ' active' : ''; ?>">
+<?php if (!empty($slide['imageUrl'])): ?><img src="<?php echo esc_url(
+    $slide['imageUrl'],
+); ?>" alt="<?php echo esc_attr($slide['title']); ?>" class="projects-slider-image" loading="<?php echo 0 ===
+$index
+    ? 'eager'
+    : 'lazy'; ?>" decoding="async"<?php echo 0 === $index
+    ? ' fetchpriority="high"'
+    : ''; ?>><?php else: ?><div class="projects-slider-placeholder">Brak zdjęcia</div><?php endif; ?>
+<div class="projects-slider-content"><h2><?php echo esc_html($slide['title']); ?></h2><p><?php echo esc_html(
+    $slide['text'],
+); ?></p><?php if ($url): ?><a class="projects-slider-button" href="<?php echo esc_url(
     $url,
-); ?>"><?php echo esc_html($slide["buttonText"]); ?></a><?php endif; ?></div>
+); ?>"><?php echo esc_html($slide['buttonText']); ?></a><?php endif; ?></div>
 </article>
 <?php
 endforeach; ?>
 <?php if (
     count($slides) > 1
 ): ?><button class="projects-slider-arrow prev" type="button" aria-label="Poprzedni slajd">‹</button><button class="projects-slider-arrow next" type="button" aria-label="Następny slajd">›</button><?php endif; ?>
-<?php if (
-    count($slides) > 1
-): ?><div class="projects-slider-dots"><?php foreach (
+<?php if (count($slides) > 1): ?><div class="projects-slider-dots"><?php foreach (
     $slides
     as $index => $slide
 ): ?><button type="button" class="<?php echo 0 === $index
-    ? "active"
-    : ""; ?>" aria-label="Slajd <?php echo esc_attr(
+    ? 'active'
+    : ''; ?>" aria-label="Slajd <?php echo esc_attr(
     $index + 1,
 ); ?>"></button><?php endforeach; ?></div><?php endif; ?>
 </div>
@@ -82,6 +81,8 @@ endforeach; ?>
             <path d="M110 46v3m14-4v3m-13 12q8 5 13-3m-27-35 15-5" fill="none" stroke-width="2.2"/>
         </g>
     </svg>
-    <img class="projects-ball" src="<?php echo esc_url($template_uri . '/assets/images/shot-ball.svg?v=3'); ?>" alt="" decoding="async">
+    <img class="projects-ball" src="<?php echo esc_url(
+        $template_uri . '/assets/images/shot-ball.svg?v=3',
+    ); ?>" alt="" decoding="async">
 </div>
 </section>

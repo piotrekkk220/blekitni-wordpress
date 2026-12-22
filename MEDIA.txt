@@ -1,0 +1,10 @@
+assets/images/adidas.webp
+assets/images/brazowy_certyfikat.webp
+assets/images/default-avatar.png
+assets/images/default-news.jpeg
+assets/images/fb_logo.webp
+assets/images/historia.webp
+assets/images/tlo1.webp
+assets/images/tlo2.webp
+assets/images/wejherowo_logo.webp
+assets/images/sponsors/gmina-wejherowo.png

@@ -139,7 +139,10 @@
   color: #071c37;
   text-decoration: none;
   box-shadow: 0 10px 24px rgba(80, 127, 255, 0.22);
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 .footer-cta small {
   display: block;

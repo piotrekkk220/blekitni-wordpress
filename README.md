@@ -1,44 +1,57 @@
 # Błękitni Wejherowo
 
-A WordPress theme for a youth football academy. Parents can find a team, check when it trains and contact the coach. Editors can update training times from the team editor without changing a page template.
+A football academy theme that brings training times, staff and club news together on the team page and connects the site to a WooCommerce shop.
 
-[Explore the demo](https://blekitniwejherowo.zevoristudio.pl/)
+## Live demo
 
-![Academy homepage with navigation, a team photo and training sign-up](docs/preview.jpg)
+[Open in LocalWP](http://blekitni.local/) · Requires the matching local site. The screenshots below work directly on GitHub.
 
-## How the site works
+## Technologies
 
-- **Team schedules.** The [schedule editor](inc/content/team-schedule.php) accepts one training session per line. Its save handler checks permissions and the nonce, skips autosaves and revisions, then sanitizes the schedule before storing it as post metadata.
-- **Homepage.** The [block registry](inc/editor/blocks.php) connects four Gutenberg blocks to the theme. Editors can arrange a hero, sponsors, a project slider and news.
-- **Club shop.** The [WooCommerce catalogue](inc/woocommerce/catalogue.php) combines category, intended use and price filters. Pagination preserves the active filters.
-- **Frontend.** [JavaScript](src/js) and [SCSS](src/scss) are compiled with WordPress Scripts and Sass. The theme includes compiled assets so a reviewer can try it without a build.
+WordPress · PHP · ACF · Gutenberg · WooCommerce · JavaScript · SCSS
 
-## Run locally
+## Features
 
-1. Create a fresh WordPress site with PHP 8.2. Install WooCommerce, Advanced Custom Fields and Custom Post Type UI.
-2. Clone this repository into the site's themes directory.
+- Team pages with coach assignments and a training schedule
+- News, reusable section patterns and four dynamic blocks
+- Product filters and pagination that retain the selected criteria
+- Responsive layouts for families checking sessions on their phones
 
-   ```sh
-   git clone https://github.com/piotrekkk220/blekitni-wordpress.git wp-content/themes/blekitni-premium
-   ```
+## Technical challenge
 
-3. Activate **Wejherowska Akademia Piłkarska - Błękitni Wejherowo** in Appearance → Themes. Configure the team and coach post types (`druzyny` and `trenerzy`) and their relationships using the [content modules](inc/content/) as a reference.
-4. Create a team and enter a sample session under **Harmonogram treningów**. Save and reopen the editor to verify the schedule. Add sample products to try the shop filters.
+A coach can work with several groups. Editors assign staff on the team only. The [coach directory](inc/content/trainers.php) builds a reverse lookup from those assignments. The [schedule editor](inc/content/team-schedule.php) saves one session per line and checks the nonce, permissions and autosave state.
 
-The preview shows a populated site. A fresh install needs pages, menus, field groups, products and media. This portfolio copy excludes the live database, uploads, bulk product catalogue and site-specific migrations. One product image is included for the importer test.
+## Screenshots
 
-## Build and check
+| Desktop | Mobile |
+| --- | --- |
+| ![Błękitni Wejherowo desktop](docs/desktop.jpg) | <img src="docs/mobile.jpg" width="220" alt="Błękitni Wejherowo mobile"> |
 
-Use Node.js 20.19+ and npm. Put PHP on your PATH or set `PHP_BINARY` to the PHP executable.
+[Team page header](docs/team.jpg) · [Gutenberg block editor](docs/editor.jpg) · [Editor guide in Polish](docs/EDYCJA.md)
 
-```sh
-npm ci
-npm run build
-npm run check
-```
+### WordPress admin walkthrough
 
-The [check script](tools/check.mjs) lints PHP, parses JSON, checks built scripts and block references, then runs [module contracts](tests/contracts.php) without a database. The contracts cover filters, pagination, hook callbacks and local image imports.
+1. **Teams** — create a team, enter its age group and choose a featured image.
+2. **Training** — enter one session per line in *Harmonogram treningów* and update the team.
+3. **Coaches** — choose the coach in the team relationship field and check the reverse listing.
+4. **News** — create a post with a featured image and check the news block.
+5. **Products** — set a WooCommerce price, category and stock status, then check the shop filters.
 
-## Credits
+## Performance
 
-Portfolio project by **Piotr Okonek**, developed with AI assistance. [Image credits](assets/images/CREDITS.md) and [editor notes in Polish](docs/EDYCJA.md).
+- [ ] Lighthouse — add a dated screenshot with the URL and device profile.
+- [ ] PageSpeed Insights — add the measurement date, public URL and mobile and desktop screenshots.
+
+## Installation
+
+Start with a local WordPress installation. Place the theme files under `wp-content/themes` and activate the theme after setup. Use the folder `blekitni-premium`. Install Custom Post Type UI, Advanced Custom Fields and WooCommerce. Register `druzyny` and `trenerzy`, then add an ACF relationship field `trenerzy_druzyny` to teams returning coach posts. Add pages, menus and sample content. Compiled assets are included. For development run `npm ci`, `npm run build` and `npm run check` with PHP on PATH. The import test uses a text fixture to check file mapping. Live migrations and bulk imports are excluded.
+
+The repository excludes the database, user uploads, credentials and site configuration. See [MEDIA.txt](MEDIA.txt) for media omitted from this source package. Supply licensed replacements at those paths to reproduce the populated demo.
+
+## Manual check
+
+Create two teams with one shared coach, edit one schedule and check both team pages and the coach directory.
+
+## Author
+
+[Piotr Okonek](https://github.com/piotrekkk220)

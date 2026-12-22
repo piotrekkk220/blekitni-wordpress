@@ -1,6 +1,6 @@
 <?php get_header(); ?>
 <?php
-$post_thumbnail = get_the_post_thumbnail_url(get_the_ID(), "full");
+$post_thumbnail = get_the_post_thumbnail_url(get_the_ID(), 'full');
 if (!$post_thumbnail) {
     $post_thumbnail = blekitni_default_banner_image();
 }
@@ -8,9 +8,7 @@ if (!$post_thumbnail) {
 <main id="main-content" tabindex="-1">
     <section
         class="page-hero page-hero-single"
-        style="--single-post-bg: url('<?php echo esc_url(
-            $post_thumbnail,
-        ); ?>');"
+        style="--single-post-bg: url('<?php echo esc_url($post_thumbnail); ?>');"
     >
         <div class="page-hero-container">
             <div class="page-badge">
@@ -23,7 +21,7 @@ if (!$post_thumbnail) {
             <div class="post-meta">
                 <span>
                     <i class="far fa-calendar-alt"></i>
-                    <?php echo esc_html(get_the_date("j F, Y")); ?>
+                    <?php echo esc_html(get_the_date('j F, Y')); ?>
                 </span>
                 <span class="post-meta-separator">|</span>
                 <span>
@@ -32,13 +30,11 @@ if (!$post_thumbnail) {
                 </span>
             </div>
             <div class="breadcrumb">
-                <a href="<?php echo esc_url(home_url("/")); ?>">
+                <a href="<?php echo esc_url(home_url('/')); ?>">
                     Strona główna
                 </a>
                 <span>/</span>
-                <a href="<?php echo esc_url(
-                    get_permalink(get_option("page_for_posts")),
-                ); ?>">
+                <a href="<?php echo esc_url(get_permalink(get_option('page_for_posts'))); ?>">
                     Aktualności
                 </a>
                 <span>/</span>
@@ -59,9 +55,7 @@ if (!$post_thumbnail) {
                     endwhile;
                 endif; ?>
                 <div class="post-navigation-back">
-                    <a href="<?php echo esc_url(
-                        get_permalink(get_option("page_for_posts")),
-                    ); ?>">
+                    <a href="<?php echo esc_url(get_permalink(get_option('page_for_posts'))); ?>">
                         <i class="fas fa-arrow-left"></i>
                         Powrót do aktualności
                     </a>

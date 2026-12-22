@@ -1,14 +1,14 @@
 window.addEventListener(
-  "scroll",
+  'scroll',
   () => {
-    const header = document.querySelector(".main-header");
+    const header = document.querySelector('.main-header');
     if (!header) {
       return;
     }
     if (window.scrollY > 10) {
-      header.classList.add("scrolled");
+      header.classList.add('scrolled');
     } else {
-      header.classList.remove("scrolled");
+      header.classList.remove('scrolled');
     }
   },
   { passive: true },

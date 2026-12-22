@@ -1,7 +1,7 @@
-document.addEventListener("DOMContentLoaded", function () {
-  const preloader = document.getElementById("preloader");
+document.addEventListener('DOMContentLoaded', function () {
+  const preloader = document.getElementById('preloader');
   if (!preloader) {
     return;
   }
-  preloader.classList.add("loaded");
+  preloader.classList.add('loaded');
 });

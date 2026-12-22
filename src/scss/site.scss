@@ -1,23 +1,22 @@
 // Jedna wersja produkcyjna CSS - zachowuje dotychczasową kolejność kaskady.
-@use "variables";
-@use "base";
-@use "preloader";
-@use "header";
-@use "mobile-menu";
-@use "hero";
-@use "projects-slider";
-@use "news";
-@use "page";
-@use "facilities-map";
-@use "privacy-policy";
-@use "single";
-@use "sponsors";
-@use "trainers";
-@use "store";
-@use "store-checkout";
-@use "footer";
-@use "responsive";
+@use 'variables';
+@use 'base';
+@use 'preloader';
+@use 'header';
+@use 'mobile-menu';
+@use 'hero';
+@use 'projects-slider';
+@use 'news';
+@use 'page';
+@use 'facilities-map';
+@use 'privacy-policy';
+@use 'single';
+@use 'sponsors';
+@use 'trainers';
+@use 'store';
+@use 'store-checkout';
+@use 'footer';
+@use 'responsive';
 
-
-@use "editor-components";
-@use "club-experience";
+@use 'editor-components';
+@use 'club-experience';
