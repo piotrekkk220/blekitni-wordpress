@@ -1,0 +1,232 @@
+@media (max-width: 900px) {
+    .store-checkout-content form.checkout { display: block; }
+    .store-checkout-content #customer_details { display: block; }
+    .store-checkout-content #order_review_heading { margin-top: 32px; }
+    .store-checkout-content #order_review { max-width: none; }
+}
+
+@media (min-width: 901px) {
+    .store-checkout-content #customer_details {
+        grid-row: 1;
+    }
+
+    .store-checkout-content #order_review_heading {
+        grid-row: 1;
+    }
+
+    .store-checkout-content #order_review {
+        grid-row: 1;
+        align-self: start;
+        margin-top: 56px;
+    }
+}
+
+.store-cart-lead {
+    margin: 12px 0 0;
+    color: #dbe9ff;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.store-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 38px 0 0;
+}
+
+.store-pagination a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0 13px;
+    border: 1px solid #c8d7e9;
+    background: #fff;
+    color: #075db2;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.store-pagination a:hover,
+.store-pagination a.is-current {
+    border-color: #075db2;
+    background: #075db2;
+    color: #fff;
+}
+
+.store-checkout-content #order_review #shipping_method {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.store-checkout-content #order_review #shipping_method li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.store-checkout-content .select2-container { display: none !important; }
+.store-checkout-content select.select2-hidden-accessible { display: block !important; }
+
+.store-buy-box input.qty,
+.store-cart-content .quantity input.qty {
+    border-color: #c8d6e7;
+    background: #fbfdff;
+    color: #10213c;
+    font-weight: 700;
+}
+
+.store-buy-box input.qty:focus,
+.store-cart-content .quantity input.qty:focus {
+    border-color: #075db2;
+    outline: 2px solid rgba(7, 93, 178, .12);
+    outline-offset: 1px;
+}
+
+@media (min-width: 761px) {
+    .storefront-hero {
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        min-height: 248px;
+    }
+
+    .store-cart-header,
+    .store-checkout-header {
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        min-height: 248px;
+        padding: 62px 0 56px;
+    }
+
+    .store-checkout-header h1 {
+        font-size: 48px;
+    }
+}
+
+.store-order-received-page .store-checkout-content > .woocommerce {
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.store-order-received-page .woocommerce-thankyou-order-received {
+    margin: 0 0 24px;
+    padding: 22px 26px;
+    border-left: 5px solid #075db2;
+    background: #eaf3ff;
+    color: #10213c;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.store-order-received-page .woocommerce-order-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    margin: 0 0 30px;
+    padding: 1px;
+    background: #dce5f0;
+    list-style: none;
+}
+
+.store-order-received-page .woocommerce-order-overview li {
+    min-height: 82px;
+    padding: 16px;
+    background: #fff;
+    color: #60748d;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.store-order-received-page .woocommerce-order-overview li strong {
+    display: block;
+    margin-top: 7px;
+    color: #10213c;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1.35;
+    text-transform: none;
+}
+
+.store-order-received-page .woocommerce-order-details,
+.store-order-received-page .woocommerce-customer-details {
+    margin-top: 28px;
+    padding: 28px;
+    border: 1px solid #dce5f0;
+    background: #fff;
+}
+
+.store-order-received-page .woocommerce-order-details h2,
+.store-order-received-page .woocommerce-customer-details h2 {
+    margin: 0 0 20px;
+    color: #10213c;
+    font-size: 25px;
+}
+
+.store-order-received-page .woocommerce-table--order-details {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.store-order-received-page .woocommerce-table--order-details th,
+.store-order-received-page .woocommerce-table--order-details td {
+    padding: 15px 0;
+    border-bottom: 1px solid #e1e9f2;
+    text-align: left;
+    vertical-align: top;
+}
+
+.store-order-received-page .woocommerce-table--order-details th:last-child,
+.store-order-received-page .woocommerce-table--order-details td:last-child {
+    text-align: right;
+}
+
+.store-order-received-page .woocommerce-table--order-details thead th,
+.store-order-received-page .woocommerce-table--order-details tfoot th {
+    color: #54708f;
+    font-size: 11px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+.store-order-received-page .woocommerce-table--order-details a {
+    color: #075db2;
+    font-weight: 800;
+}
+
+.store-order-received-page .woocommerce-customer-details address {
+    margin: 0;
+    color: #405a78;
+    font-style: normal;
+    line-height: 1.7;
+}
+
+.store-order-received-page .woocommerce-info,
+.store-order-received-page .woocommerce-form-login {
+    margin: 0 0 24px;
+    padding: 20px;
+    border: 1px solid #dce5f0;
+    background: #fff;
+}
+
+@media (max-width: 600px) {
+    .store-order-received-page .woocommerce-order-details,
+    .store-order-received-page .woocommerce-customer-details { padding: 20px; }
+    .store-order-received-page .woocommerce-order-overview { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+    .store-checkout-content { padding: 32px 0 55px; }
+    .store-checkout-content #customer_details,
+    .store-checkout-content #order_review { padding: 20px; }
+    .store-checkout-header h1 { font-size: 38px; }
+}

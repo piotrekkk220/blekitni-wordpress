@@ -1,0 +1,68 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "blekitni/hero",
+  "version": "1.0.0",
+  "title": "Hero Błękitni",
+  "category": "design",
+  "icon": "cover-image",
+  "description": "Główny baner Wejherowskiej Akademii Piłkarskiej - Błękitni Wejherowo.",
+  "keywords": [
+    "hero",
+    "baner",
+    "Błękitni"
+  ],
+  "textdomain": "blekitni-premium",
+  "attributes": {
+    "images": {"type":"array"},
+    "secondaryButtonText": {"type":"string","default":"Poznaj Akademię"},
+    "secondaryButtonUrl": {"type":"string","default":"/o-nas/"},
+    "featureCards": {"type":"array","default":[
+      {"title":"Dogodna\nLokalizacja","text":"na terenie Wejherowa","url":"/infrastruktura-pilkarska/","imageUrl":"/assets/images/wejherowo_logo.webp"},
+      {"title":"Rozwijamy\nTalenty","text":"od 13 lat","url":"/o-nas/","imageUrl":"/assets/images/historia.webp"},
+      {"title":"Beneficjent\nProgramu","text":"Certyfikacji PZPN","url":"/certyfikat-pzpn/","imageUrl":"/assets/images/brazowy_certyfikat.webp"}
+    ]},
+    "backgroundImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "secondaryImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "badge": {
+      "type": "string",
+      "default": "ZACZAROWANI FUTBOLEM"
+    },
+    "titleFirst": {
+      "type": "string",
+      "default": "TWÓJ KROK"
+    },
+    "titleSecond": {
+      "type": "string",
+      "default": "W"
+    },
+    "titleHighlight": {
+      "type": "string",
+      "default": "PRZYSZŁOŚĆ"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "Rozwijaj swoją piłkarską pasję w profesjonalnym otoczeniu. Wejdź na wyższy poziom i buduj swoją sportową przyszłość!"
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "ZAPISZ DZIECKO"
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": "/zapisz-dziecko/"
+    }
+  },
+  "supports": {
+    "html": false,
+    "multiple": true
+  },
+  "editorScript": "file:./build/index.js",
+  "render": "file:./render.php"
+}

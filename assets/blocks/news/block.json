@@ -1,0 +1,1 @@
+{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"blekitni/news","title":"Aktualności Błękitni","category":"widgets","icon":"admin-post","attributes":{"title":{"type":"string","default":"Aktualności"},"postsToShow":{"type":"number","default":5}},"editorScript":"file:./build/index.js","render":"file:./render.php"}

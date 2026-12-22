@@ -1,0 +1,1 @@
+{"apiVersion":3,"name":"blekitni/team-profile","title":"Błękitni - Profil drużyny","category":"blekitni","icon":"groups","attributes":{"teamId":{"type":"number","default":0}},"usesContext":["postId"],"supports":{"html":false,"multiple":false},"editorScript":"blekitni-editor","render":"file:./render.php"}

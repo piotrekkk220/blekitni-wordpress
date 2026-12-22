@@ -1,0 +1,23 @@
+{
+  "apiVersion": 3,
+  "name": "blekitni/content-list",
+  "title": "Lista drużyn lub trenerów",
+  "category": "blekitni",
+  "icon": "groups",
+  "attributes": {
+    "kind": {
+      "type": "string",
+      "default": "teams",
+      "enum": [
+        "teams",
+        "trainers"
+      ]
+    }
+  },
+  "supports": {
+    "html": false,
+    "multiple": true
+  },
+  "editorScript": "blekitni-editor",
+  "render": "file:./render.php"
+}

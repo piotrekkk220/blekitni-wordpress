@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210">
+  <defs>
+    <filter id="soft-shadow" x="0" y="0" width="300" height="210" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+  </defs>
+  <path d="M24 160L209 189L278 169L228 197Z" fill="#294965" opacity=".17" filter="url(#soft-shadow)"/>
+  <path d="M24 161L209 190L278 170" fill="none" stroke="#294965" stroke-width="5" stroke-linecap="round" opacity=".32" filter="url(#soft-shadow)"/>
+  <g stroke="#152d45" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 51 203 23l44 16 31 130-69 20-180-30z" fill="#f4f8fc" stroke-width="4"/>
+    <path d="M203 23l44 16 31 130-69 20z" fill="#e4eef7" stroke-width="4"/>
+    <g fill="none" stroke-width="1.8" opacity=".55">
+      <path d="M53 51v112M80 48l1 120m26-124 2 128m26-133 2 138m26-142 2 147m25-150 5 154M29 70l175-22m-175 42 176-17M29 110l177-8M30 130l177 1M30 149l178 11"/>
+      <path d="m218 30 10 154m6-149 14 143m-44-127 49 12m-48 12 54 11m-53 14 59 10m-58 17 64 6m-63 21 68 2"/>
+    </g>
+    <path d="M24 161 23 50l181-29 7 168" fill="none" stroke-width="8"/>
+    <path d="M24 157 23 50l181-29 7 164" fill="none" stroke="#fff" stroke-width="2.4"/>
+    <path d="m29 160 180 29 69-20" fill="none" stroke-width="3.5"/>
+  </g>
+</svg>

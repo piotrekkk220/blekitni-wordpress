@@ -1,0 +1,55 @@
+{
+  "apiVersion": 3,
+  "name": "blekitni/facilities-map",
+  "title": "Mapa obiektów Błękitni",
+  "category": "blekitni",
+  "icon": "location-alt",
+  "attributes": {
+    "locations": {
+      "type": "array",
+      "default": [
+        {
+          "name": "Kąpino",
+          "address": "ul. Parkowa 5, Kąpino",
+          "googleMapsUrl": "https://maps.app.goo.gl/EBzY6NW1sZ13tTM58",
+          "lat": 54.6291002,
+          "lng": 18.2491964
+        },
+        {
+          "name": "Boisko SP8",
+          "address": "ul. Nanicka 22, Wejherowo",
+          "googleMapsUrl": "https://maps.app.goo.gl/xBaDtfsEFfVwXGXe8",
+          "lat": 54.608685,
+          "lng": 18.23824
+        },
+        {
+          "name": "Boisko na Osiedlu Sucharskiego",
+          "address": "ul. Michała Mostnika 46, Wejherowo",
+          "googleMapsUrl": "https://maps.app.goo.gl/szeT8hWYB7rzq4Ey5",
+          "lat": 54.6091244,
+          "lng": 18.1923723
+        },
+        {
+          "name": "Boisko Jamajka",
+          "address": "ul. Partyzantów 1, Wejherowo",
+          "googleMapsUrl": "https://maps.app.goo.gl/9LcwfB3FY7a7nL5A7",
+          "lat": 54.6066334,
+          "lng": 18.2438047
+        },
+        {
+          "name": "Boisko sztuczne przy Bukowej",
+          "address": "ul. Bukowa 1, Wejherowo",
+          "googleMapsUrl": "https://maps.app.goo.gl/mEyDvRiKScfYXY7L7",
+          "lat": 54.6017626,
+          "lng": 18.2268217
+        }
+      ]
+    }
+  },
+  "supports": {
+    "html": false,
+    "multiple": true
+  },
+  "editorScript": "blekitni-editor",
+  "render": "file:./render.php"
+}

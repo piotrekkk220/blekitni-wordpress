@@ -1,0 +1,222 @@
+/* ==========================================
+   HEADER
+   ========================================== */
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  isolation: isolate;
+  border-bottom: 1px solid rgba(125, 157, 197, 0.28);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 5px 20px rgba(10, 35, 69, 0.07);
+}
+.main-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(110deg, rgba(255, 255, 255, 0.98), rgba(240, 244, 250, 0.95) 52%, rgba(250, 252, 255, 0.98)),
+    #f5f8fc;
+  // Keep the filter off the header itself so fixed menu layers use the viewport.
+  backdrop-filter: blur(14px);
+}
+.main-header::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  z-index: -1;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, rgba(52, 122, 231, 0.18) 22%, rgba(67, 132, 255, 0.48) 50%, rgba(52, 122, 231, 0.18) 78%, transparent 100%);
+}
+.main-header.scrolled {
+  border-bottom-color: rgba(87, 131, 190, 0.42);
+  box-shadow: 0 10px 25px rgba(10, 35, 69, 0.16);
+}
+.main-header.scrolled::before {
+  background: rgba(250, 252, 255, 0.97);
+}
+/*********************************************
+ * HEADER CONTAINER
+ *********************************************/
+.header-container {
+  position: relative; /* To jest kluczowe dla absolute wewnątrz */
+  margin: auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  height: 75px; /* Ustaw sztywną wysokość nagłówka */
+  width: 100%;
+}
+/* ==========================================
+   LOGO
+   ========================================== */
+.logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%; /* Zajmuje pełną wysokość nagłówka, ułatwiając centrowanie */
+  z-index: 10;
+}
+.logo img {
+  position: static; /* Usuwamy pozycję absolutną z obrazka */
+  transform: none; /* Resetujemy zbędne translacje */
+  height: 60px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 3px 7px rgba(10, 52, 105, 0.08));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.logo img:hover {
+  transform: scale(1.05); /* Teraz powiększy się płynnie ze środka */
+  filter: drop-shadow(0 7px 13px rgba(31, 107, 222, 0.25));
+}
+/* ==========================================
+   HEADER ICONS
+   ========================================== */
+.bronze_star_pzpn,
+.fb_logo {
+  flex-shrink: 0;
+}
+.bronze_star_pzpn {
+  margin-right: 15px;
+}
+.fb_logo {
+  margin-right: 8px;
+}
+/* Wygląd obrazków */
+.bronze_star_pzpn img {
+  height: 60px;
+  display: block;
+  transition: transform 0.2s ease-in-out;
+}
+.fb_logo img {
+  height: 40px;
+  display: block;
+  transition: transform 0.2s ease-in-out;
+}
+.bronze_star_pzpn img:hover,
+.fb_logo img:hover {
+  transform: scale(1.05);
+}
+/* ==========================================
+   DESKTOP NAVIGATION
+   ========================================== */
+.desktop-nav {
+  flex: 1;
+  display: flex;
+}
+.desktop-nav.nav-left {
+  justify-content: flex-start;
+}
+.desktop-nav.nav-right {
+  justify-content: flex-end;
+}
+.desktop-nav ul {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  list-style: none;
+  gap: 2px;
+}
+.desktop-nav ul li {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+.desktop-nav a {
+  position: relative;
+  text-decoration: none;
+  color: #111b2b;
+  font-family: "Oswald", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 25px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  border-radius: 8px 8px 0 0;
+  transition:
+    0.25s background-color,
+    0.25s color,
+    0.25s transform;
+}
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  left: 12px;
+  width: auto;
+  height: 2px;
+  border-radius: 999px;
+  background: #287cff;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+.desktop-nav a:hover {
+  color: #507fff;
+  background: rgba(44, 122, 255, 0.08);
+  transform: translateY(-1px);
+}
+.desktop-nav a:hover::after {
+  transform: scaleX(1);
+}
+/* ==========================================
+   HAMBURGER
+   ========================================== */
+.hamburger {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  touch-action: manipulation;
+  z-index: 1001;
+}
+.hamburger span {
+  position: absolute;
+  width: 24px;
+  height: 3px;
+  background: rgb(0, 132, 255);
+  border-radius: 999px;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+.hamburger span:nth-child(1) {
+  transform: translateY(-10px);
+}
+.hamburger span:nth-child(2) {
+  transform: translateY(0);
+}
+.hamburger span:nth-child(3) {
+  transform: translateY(10px);
+}
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg);
+}

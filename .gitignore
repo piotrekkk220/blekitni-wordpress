@@ -1,0 +1,13 @@
+node_modules/
+source/
+*.log
+.DS_Store
+
+.env
+.env.*
+!.env.example
+*.log
+*.sql
+*.zip
+wp-config.php
+.DS_Store

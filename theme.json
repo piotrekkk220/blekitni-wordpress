@@ -1,0 +1,64 @@
+{
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "1200px",
+      "wideSize": "1400px"
+    },
+    "color": {
+      "palette": [
+        {
+          "slug": "navy",
+          "name": "Granat Błękitni",
+          "color": "#071d3a"
+        },
+        {
+          "slug": "blue",
+          "name": "Niebieski Błękitni",
+          "color": "#287cff"
+        },
+        {
+          "slug": "light",
+          "name": "Jasne tło",
+          "color": "#edf5ff"
+        },
+        {
+          "slug": "text",
+          "name": "Tekst",
+          "color": "#29435f"
+        },
+        {
+          "slug": "white",
+          "name": "Biały",
+          "color": "#ffffff"
+        }
+      ]
+    },
+    "spacing": {
+      "units": [
+        "px",
+        "rem",
+        "%",
+        "vw"
+      ],
+      "spacingSizes": [
+        {
+          "slug": "small",
+          "name": "Mały",
+          "size": "16px"
+        },
+        {
+          "slug": "medium",
+          "name": "Średni",
+          "size": "28px"
+        },
+        {
+          "slug": "large",
+          "name": "Duży",
+          "size": "48px"
+        }
+      ]
+    }
+  }
+}

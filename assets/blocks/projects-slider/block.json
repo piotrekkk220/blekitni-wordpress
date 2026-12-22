@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "blekitni/projects-slider",
+  "title": "Slider projektów Błękitni",
+  "category": "design",
+  "icon": "slides",
+  "description": "Slider projektów i kampanii Akademii.",
+  "attributes": {
+    "slides": {
+      "type": "array",
+      "default": []
+    }
+  },
+  "supports": {
+    "html": false,
+    "multiple": true
+  },
+  "editorScript": "file:./build/index.js",
+  "editorStyle": "file:./build/index.css",
+  "render": "file:./render.php"
+}

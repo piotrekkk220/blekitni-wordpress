@@ -1,0 +1,48 @@
+.page-content-image-zoom {
+  cursor: zoom-in;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.page-content-image-zoom:hover {
+  transform: scale(1.02);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+.lightbox-open {
+  overflow: hidden;
+}
+.content-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.9);
+  cursor: zoom-out;
+}
+.content-lightbox img {
+  max-width: 95%;
+  max-height: 90vh;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.content-lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #111111;
+  cursor: pointer;
+  font-size: 32px;
+  line-height: 1;
+}
+.content-lightbox-close:focus-visible {
+  outline: 3px solid #507fff;
+  outline-offset: 3px;
+}
