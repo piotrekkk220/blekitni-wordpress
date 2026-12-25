@@ -45,7 +45,7 @@ while (have_posts()):
                     wpautop($product->get_short_description()),
                 ); ?></div>
                 <div class="store-buy-box">
-                    <p class="store-buy-label">Wybierz rozmiar</p>
+                    <h2 class="store-buy-label" style="font-size: inherit">Wybierz rozmiar</h2>
                     <?php woocommerce_template_single_add_to_cart(); ?>
                 </div>
             </div>

@@ -54,6 +54,22 @@ if (!$post_thumbnail) {
                 <?php
                     endwhile;
                 endif; ?>
+                <?php
+                $more_news = get_posts([
+                    'posts_per_page' => 3,
+                    'post__not_in' => [get_queried_object_id()],
+                    'has_password' => false,
+                ]);
+                if ($more_news): ?>
+                    <nav class="page-content" aria-labelledby="more-news-title">
+                        <h2 id="more-news-title">Więcej aktualności</h2>
+                        <ul>
+                            <?php foreach ($more_news as $news): ?>
+                                <li><a href="<?php echo esc_url(get_permalink($news)); ?>"><?php echo esc_html(get_the_title($news)); ?></a></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </nav>
+                <?php endif; ?>
                 <div class="post-navigation-back">
                     <a href="<?php echo esc_url(get_permalink(get_option('page_for_posts'))); ?>">
                         <i class="fas fa-arrow-left"></i>

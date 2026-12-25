@@ -37,6 +37,12 @@ A coach can work with several groups. Editors assign staff on the team only. The
 4. **News** — create a post with a featured image and check the news block.
 5. **Products** — set a WooCommerce price, category and stock status, then check the shop filters.
 
+## Technical SEO
+
+Each team and product has a description based on its name. The theme generates Open Graph tags, canonical URLs and structured data for the academy and its archives. The WordPress sitemap excludes cart, checkout and account pages.
+
+[Inspect the metadata hooks](inc/seo/metadata.php) · Check `/wp-sitemap.xml` and a team profile.
+
 ## Performance
 
 - [ ] Lighthouse — add a dated screenshot with the URL and device profile.

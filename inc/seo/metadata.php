@@ -51,6 +51,19 @@ function blekitni_get_seo_description() {
         }
         return 'Wejherowska Akademia Piłkarska Błękitni Wejherowo - treningi piłkarskie dla dzieci i młodzieży, drużyny, aktualności oraz sklep klubowy.';
     }
+    $term = get_queried_object();
+    if ($term instanceof WP_Term && $term->taxonomy === 'product_cat') {
+        return $term->name . ' – sklep Błękitnych Wejherowo. Zobacz produkty z tej kategorii i sprawdź ich ceny.';
+    }
+    if (is_singular('druzyny')) {
+        return sprintf(
+            'Błękitni Wejherowo – drużyna %s. Poznaj sztab szkoleniowy i sprawdź informacje o treningach tej grupy w akademii.',
+            wp_strip_all_tags(get_the_title(get_queried_object_id()), true),
+        );
+    }
+    if (is_singular('product')) {
+        return sprintf('%s w sklepie Błękitnych Wejherowo. Sprawdź szczegóły produktu i dostępne opcje zamówienia.', get_the_title(get_queried_object_id()));
+    }
     if (is_singular() && has_excerpt()) {
         return wp_strip_all_tags(get_the_excerpt(), true);
     }
@@ -71,6 +84,12 @@ function blekitni_get_seo_description() {
     }
     if (is_post_type_archive('druzyny')) {
         return 'Poznaj drużyny Wejherowskiej Akademii Piłkarskiej Błękitni Wejherowo.';
+    }
+    if (is_page()) {
+        return get_the_title(get_queried_object_id()) . ' – informacje dla zawodników i rodziców Akademii Piłkarskiej Błękitni Wejherowo.';
+    }
+    if (is_tax() || is_category() || is_tag()) {
+        return single_term_title('', false) . ' – Błękitni Wejherowo. Zobacz wszystkie pozycje w tej kategorii.';
     }
     $description = get_bloginfo('description', 'display');
     if (!empty($description)) {
@@ -107,6 +126,29 @@ function blekitni_output_basic_seo() {
             : null);
     if (is_category() || is_tag() || is_tax()) {
         $url = get_term_link(get_queried_object());
+    }
+    if (is_front_page()) {
+        $url = home_url('/');
+    } elseif (is_post_type_archive()) {
+        $url = get_post_type_archive_link(get_queried_object()->name);
+    }
+    echo "\n<meta property=\"og:site_name\" content=\"Błękitni Wejherowo\">";
+    if (is_paged()) {
+        $url = get_pagenum_link(get_query_var('paged'), false);
+    }
+    if (is_string($url) && $url && (is_home() || is_archive() || get_queried_object() instanceof WP_Term)) {
+        $collection = [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => $title,
+            'description' => $description,
+            'url' => $url,
+            'inLanguage' => 'pl-PL',
+        ];
+        printf(
+            "\n<script type=\"application/ld+json\">%s</script>",
+            wp_json_encode($collection, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG),
+        );
     }
     $type = is_singular('post') ? 'article' : 'website';
     $image = blekitni_get_seo_image();
@@ -173,7 +215,7 @@ function blekitni_output_structured_data() {
 
     printf(
         "\n<script type=\"application/ld+json\">%s</script>",
-        wp_json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+        wp_json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG),
     );
 }
 add_action('wp_head', 'blekitni_output_structured_data', 6);
@@ -222,7 +264,7 @@ function blekitni_output_enhanced_seo(): void {
     echo "\n<meta property=\"og:locale\" content=\"pl_PL\">";
     echo "\n<meta name=\"theme-color\" content=\"#075db2\">";
 
-    if (!is_singular()) {
+    if (!is_singular() || is_front_page()) {
         return;
     }
     $title = wp_strip_all_tags(get_the_title(), true);
@@ -236,7 +278,7 @@ function blekitni_output_enhanced_seo(): void {
     ];
     printf(
         "\n<script type=\"application/ld+json\">%s</script>",
-        wp_json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+        wp_json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG),
     );
 }
 add_action('wp_head', 'blekitni_output_enhanced_seo', 7);
@@ -293,3 +335,14 @@ function blekitni_remove_store_default_canonical(): void {
     }
 }
 add_action('template_redirect', 'blekitni_remove_store_default_canonical');
+
+/** Cart, checkout and account views are session-specific. */
+function blekitni_public_sitemap_pages(array $args, string $post_type): array {
+    if ($post_type !== 'page' || !function_exists('wc_get_page_id')) {
+        return $args;
+    }
+    $private = array_filter(array_map('wc_get_page_id', ['cart', 'checkout', 'myaccount']), static fn($id) => $id > 0);
+    $args['post__not_in'] = array_unique(array_merge($args['post__not_in'] ?? [], $private));
+    return $args;
+}
+add_filter('wp_sitemaps_posts_query_args', 'blekitni_public_sitemap_pages', 10, 2);
