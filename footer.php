@@ -6,17 +6,12 @@
                 <div class="footer-logo">
                     <img src="<?php echo esc_url(
                         $template_uri . '/assets/images/logo.svg',
-                    ); ?>" alt="Wejherowska Akademia Piłkarska - Błękitni Wejherowo" loading="lazy" decoding="async">
+                    ); ?>" width="250" height="260" alt="Wejherowska Akademia Piłkarska - Błękitni Wejherowo" loading="lazy" decoding="async">
                     <span class="brand-text">WEJHEROWSKA AKADEMIA<br>PIŁKARSKA - BŁĘKITNI</span>
                 </div>
                 <address class="footer-address">
-                    <h4>WAPN "Błękitni" Wejherowo</h4>
+                    <strong class="footer-club">WAPN "Błękitni" Wejherowo</strong>
                     <p>ul. Przykładowa 1, 84-200 Wejherowo</p>
-                    <div class="company-details">
-                        <span><strong>NIP:</strong> 5882393262</span>
-                        <span><strong>REGON:</strong> 221565870</span>
-                    </div>
-                    <p class="bank-account"><strong>Konto:</strong> 52 1500 1881 1218 8007 1518 0000</p>
                 </address>
                 <div class="footer-contact">
                     <a href="tel:+48000000000"><i class="fas fa-phone-alt"></i> +48 000 000 000</a>
@@ -78,7 +73,7 @@
                 }
                 foreach ($sections as $heading => $slugs): ?>
                     <nav class="footer-column" aria-label="<?php echo esc_attr('Menu ' . $heading); ?>">
-                        <h3><?php echo esc_html($heading); ?></h3><ul>
+                        <h2><?php echo esc_html($heading); ?></h2><ul>
                         <?php foreach ($slugs as $slug):
 
                             if (!isset($by_slug[$slug])) {
@@ -108,7 +103,7 @@
             <div class="footer-copyright">
                 <img src="<?php echo esc_url(
                     $template_uri . '/assets/images/logo.svg',
-                ); ?>" alt="Wejherowska Akademia Piłkarska - Błękitni Wejherowo" class="footer-mini-logo" loading="lazy" decoding="async">
+                ); ?>" width="250" height="260" alt="Wejherowska Akademia Piłkarska - Błękitni Wejherowo" class="footer-mini-logo" loading="lazy" decoding="async">
                 <span>&copy; <?php echo esc_html(
                     date('Y'),
                 ); ?> Wejherowska Akademia Piłki Nożnej "Błękitni" Wejherowo. Wszelkie prawa zastrzeżone. <span class="footer-sep">|</span> <a href="<?php echo esc_url(

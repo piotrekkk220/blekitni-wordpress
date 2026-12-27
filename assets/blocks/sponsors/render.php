@@ -19,7 +19,7 @@ $render_logos = static function (array $logos): void {
         $alt = !empty($logo['alt']) ? $logo['alt'] : 'Logo partnera Akademii Błękitni';
         $link = !empty($logo['link']) ? $logo['link'] : '';
         $content = sprintf(
-            '<img src="%1$s" alt="%2$s" loading="lazy" decoding="async"><span class="sponsor-name">%2$s</span>',
+            '<img src="%1$s" alt="" width="185" height="118" loading="lazy" decoding="async"><span class="sponsor-name">%2$s</span>',
             esc_url($logo['imageUrl']),
             esc_attr($alt),
         );

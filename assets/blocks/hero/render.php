@@ -34,11 +34,22 @@ if (0 === strpos($button_url, '/')) {
     <div class="hero-slider">
         <?php foreach (array_values(array_filter($images, 'is_string')) as $index => $image): ?>
         <div class="hero-slide<?php echo $index === 0 ? ' active' : ''; ?>">
-            <img src="<?php echo esc_url(
-                $image,
-            ); ?>" alt="" class="hero-slide-image" loading="<?php echo $index === 0
-    ? 'eager'
-    : 'lazy'; ?>" fetchpriority="<?php echo $index === 0 ? 'high' : 'auto'; ?>">
+            <?php
+            $variants = [
+                $template_uri . '/assets/images/tlo1.webp' => ['tlo1', 1536],
+                $template_uri . '/assets/images/tlo2.webp' => ['tlo2', 1322],
+            ];
+            $variant = $variants[$image] ?? null;
+            ?>
+            <img src="<?php echo esc_url($image); ?>"
+                <?php if ($variant):
+                    $prefix = $template_uri . '/assets/images/' . $variant[0]; ?>
+                    width="2048" height="<?php echo (int) $variant[1]; ?>"
+                    srcset="<?php echo esc_url($prefix . '-960.webp'); ?> 960w, <?php echo esc_url($prefix . '-1440.webp'); ?> 1440w, <?php echo esc_url($image); ?> 2048w"
+                    sizes="100vw"
+                <?php endif; ?>
+                alt="" class="hero-slide-image" loading="<?php echo $index === 0 ? 'eager' : 'lazy'; ?>"
+                fetchpriority="<?php echo $index === 0 ? 'high' : 'low'; ?>">
         </div>
         <?php endforeach; ?>
     </div>
@@ -77,12 +88,15 @@ if (0 === strpos($button_url, '/')) {
                 if (str_starts_with($image, '/assets/')) {
                     $image = $template_uri . $image;
                 }
+                if ($image === $template_uri . '/assets/images/brazowy_certyfikat.webp') {
+                    $image = $template_uri . '/assets/images/brazowy_certyfikat-144.webp';
+                }
                 ?>
             <a href="<?php echo esc_url($url); ?>" class="feature-card">
                 <?php if ($image): ?><div class="card-icon-wrapper"><img src="<?php echo esc_url(
     $image,
-); ?>" alt="" class="card-icon" loading="lazy" decoding="async"></div><?php endif; ?>
-                <h3><?php echo nl2br(esc_html($card['title'] ?? '')); ?></h3><p><?php echo esc_html(
+); ?>" alt="" class="card-icon" width="55" height="55" style="object-fit:contain" loading="lazy" decoding="async"></div><?php endif; ?>
+                <h2><?php echo nl2br(esc_html($card['title'] ?? '')); ?></h2><p><?php echo esc_html(
     $card['text'] ?? '',
 ); ?></p>
             </a>

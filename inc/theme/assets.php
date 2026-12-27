@@ -7,7 +7,8 @@ defined('ABSPATH') || exit();
 function blekitni_enqueue_assets(): void {
     $theme_uri = get_template_directory_uri();
     $theme_dir = get_template_directory();
-    $stylesheet = '/assets/css/site.css';
+    $home = is_front_page() && has_block('blekitni/hero') && !has_block('blekitni/facilities-map');
+    $stylesheet = $home ? '/assets/css/home.css' : '/assets/css/site.css';
     $stylesheet_path = $theme_dir . $stylesheet;
     wp_enqueue_style(
         'blekitni-site',
@@ -41,18 +42,10 @@ function blekitni_enqueue_assets(): void {
             ],
         );
     }
-    wp_enqueue_style(
-        'blekitni-fonts',
-        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap',
-        [],
-        null,
-    );
-    wp_enqueue_style(
-        'blekitni-font-awesome',
-        'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css',
-        [],
-        '6.4.2',
-    );
+    foreach (['text', $home ? 'home-icons' : 'icons'] as $name) {
+        $path = '/assets/fonts/' . $name . '.css';
+        wp_enqueue_style('blekitni-' . $name, $theme_uri . $path, [], (string) filemtime($theme_dir . $path));
+    }
     if (is_page('infrastruktura-pilkarska') || has_block('blekitni/facilities-map')) {
         $facilities_map_js_path = $theme_dir . '/assets/js/facilities-map.js';
         wp_enqueue_style(
@@ -80,3 +73,17 @@ function blekitni_enqueue_assets(): void {
     }
 }
 add_action('wp_enqueue_scripts', 'blekitni_enqueue_assets', 20);
+
+// The academy landing page has no shopping controls. Keep attribution and consent scripts.
+add_action('wp_enqueue_scripts', static function () {
+    if (!is_front_page() || !has_block('blekitni/hero') || !function_exists('is_woocommerce')
+        || is_woocommerce() || is_cart() || is_checkout() || is_account_page()) {
+        return;
+    }
+    $content = (string) get_post_field('post_content', get_queried_object_id());
+    if (str_contains($content, 'woocommerce/') || preg_match('/\[(?:product|add_to_cart|woocommerce)/', $content)) {
+        return;
+    }
+    wp_dequeue_script('wc-add-to-cart');
+    wp_dequeue_script('woocommerce');
+}, 100);

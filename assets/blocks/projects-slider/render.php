@@ -20,14 +20,21 @@ $template_uri = get_template_directory_uri();
     }
     ?>
 <article class="projects-slider-slide<?php echo 0 === $index ? ' active' : ''; ?>">
-<?php if (!empty($slide['imageUrl'])): ?><img src="<?php echo esc_url(
-    $slide['imageUrl'],
-); ?>" alt="<?php echo esc_attr($slide['title']); ?>" class="projects-slider-image" loading="<?php echo 0 ===
-$index
-    ? 'eager'
-    : 'lazy'; ?>" decoding="async"<?php echo 0 === $index
-    ? ' fetchpriority="high"'
-    : ''; ?>><?php else: ?><div class="projects-slider-placeholder">Brak zdjęcia</div><?php endif; ?>
+<?php if (!empty($slide['imageUrl'])):
+    $attachment = attachment_url_to_postid($slide['imageUrl']);
+    $markup = $attachment ? wp_get_attachment_image($attachment, 'large', false, [
+        'class' => 'projects-slider-image',
+        'alt' => '',
+        'loading' => 'lazy',
+        'decoding' => 'async',
+        'sizes' => '(max-width: 1000px) 100vw, 1000px',
+    ]) : '';
+    if ($markup) {
+        echo $markup;
+    } else { ?>
+        <img src="<?php echo esc_url($slide['imageUrl']); ?>" alt="" class="projects-slider-image" loading="lazy" decoding="async">
+    <?php } ?>
+<?php else: ?><div class="projects-slider-placeholder">Brak zdjęcia</div><?php endif; ?>
 <div class="projects-slider-content"><h2><?php echo esc_html($slide['title']); ?></h2><p><?php echo esc_html(
     $slide['text'],
 ); ?></p><?php if ($url): ?><a class="projects-slider-button" href="<?php echo esc_url(
@@ -81,7 +88,7 @@ endforeach; ?>
             <path d="M110 46v3m14-4v3m-13 12q8 5 13-3m-27-35 15-5" fill="none" stroke-width="2.2"/>
         </g>
     </svg>
-    <img class="projects-ball" src="<?php echo esc_url(
+    <img class="projects-ball" width="64" height="64" src="<?php echo esc_url(
         $template_uri . '/assets/images/shot-ball.svg?v=3',
     ); ?>" alt="" decoding="async">
 </div>

@@ -33,3 +33,10 @@ function blekitni_plain_dashes($text) {
 foreach (['the_title', 'the_content', 'the_excerpt', 'get_the_archive_title'] as $filter) {
     add_filter($filter, 'blekitni_plain_dashes', 99);
 }
+
+// Native emoji avoid loading a blob worker blocked by the site's content policy.
+add_action('after_setup_theme', static function () {
+    remove_action('wp_head', 'print_emoji_detection_script', 7);
+    remove_action('wp_enqueue_scripts', 'wp_enqueue_emoji_styles');
+    remove_action('wp_print_styles', 'print_emoji_styles');
+});

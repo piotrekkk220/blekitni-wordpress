@@ -64,7 +64,7 @@
   z-index: 5;
 }
 .home .hero-slide.first-animation::after {
-  animation-delay: 432ms;
+  content: none;
 }
 @keyframes curtainReveal {
   0% {
@@ -218,7 +218,7 @@
   max-height: 100%;
   width: auto;
 }
-.feature-card h3 {
+.feature-card h2 {
   color: #fff;
   font-size: 18px;
   font-weight: 800;

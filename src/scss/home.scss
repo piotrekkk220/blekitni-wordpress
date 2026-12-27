@@ -1,0 +1,26 @@
+// Styles loaded on the academy landing page.
+@use 'variables';
+@use 'base';
+@use 'header';
+@use 'mobile-menu';
+@use 'hero';
+@use 'projects-slider';
+@use 'news';
+@use 'sponsors';
+@use 'footer';
+@use 'responsive';
+
+@use 'editor-components';
+@use 'club-experience';
+
+@media (max-width: 760px) {
+  .hero-slide.active,
+  .projects-slider-slide.active .projects-slider-image {
+    animation: none;
+  }
+
+  .main-header::before,
+  .feature-card {
+    backdrop-filter: none;
+  }
+}

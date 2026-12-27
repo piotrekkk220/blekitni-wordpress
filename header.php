@@ -15,14 +15,14 @@
 $template_uri = get_template_directory_uri();
 $home_url = home_url();
 ?>
-<?php $disable_preloader =
+<?php $disable_preloader = is_front_page() ||
     function_exists('is_woocommerce') && (is_woocommerce() || is_cart() || is_checkout()); ?>
 <?php if (!$disable_preloader): ?>
 <div id="preloader">
     <div class="preloader-logo-box">
         <img
             src="<?php echo esc_url($template_uri . '/assets/images/logo.svg'); ?>"
-            alt="Logo Akademii"
+            width="250" height="260" alt="Logo Akademii"
             class="preloader-logo">
     </div>
 </div>
@@ -32,8 +32,8 @@ $home_url = home_url();
         <a class="bronze_star_pzpn"
            href="<?php echo esc_url(home_url('/certyfikat-pzpn/')); ?>">
             <img
-                src="<?php echo esc_url($template_uri . '/assets/images/brazowy_certyfikat.webp'); ?>"
-                alt="Brązowy Certyfikat PZPN"
+                src="<?php echo esc_url($template_uri . '/assets/images/brazowy_certyfikat-144.webp'); ?>"
+                width="144" height="144" style="width:auto" alt="Brązowy Certyfikat PZPN"
                 loading="lazy"
                 decoding="async">
         </a>
@@ -42,8 +42,8 @@ $home_url = home_url();
            target="_blank"
            rel="noopener noreferrer">
             <img
-                src="<?php echo esc_url($template_uri . '/assets/images/fb_logo.webp'); ?>"
-                alt="Facebook"
+                src="<?php echo esc_url($template_uri . '/assets/images/fb_logo-96.webp'); ?>"
+                width="96" height="96" style="width:auto" alt="Facebook"
                 loading="lazy"
                 decoding="async">
         </a>
@@ -58,7 +58,7 @@ $home_url = home_url();
         <a class="logo" href="<?php echo esc_url($home_url); ?>">
             <img
                 src="<?php echo esc_url($template_uri . '/assets/images/logo.svg'); ?>"
-                alt="Wejherowska Akademia Piłkarska - Błękitni Wejherowo">
+                width="250" height="260" alt="Wejherowska Akademia Piłkarska - Błękitni Wejherowo">
         </a>
         <nav class="desktop-nav nav-right" aria-label="Menu główne prawe">
             <?php wp_nav_menu([
@@ -83,8 +83,8 @@ $home_url = home_url();
         <a class="bronze_star_pzpn"
            href="<?php echo esc_url(home_url('/certyfikat-pzpn/')); ?>">
             <img
-                src="<?php echo esc_url($template_uri . '/assets/images/brazowy_certyfikat.webp'); ?>"
-                alt="Brązowy Certyfikat PZPN"
+                src="<?php echo esc_url($template_uri . '/assets/images/brazowy_certyfikat-144.webp'); ?>"
+                width="144" height="144" style="width:auto" alt="Brązowy Certyfikat PZPN"
                 loading="lazy"
                 decoding="async">
         </a>
@@ -93,8 +93,8 @@ $home_url = home_url();
            target="_blank"
            rel="noopener noreferrer">
             <img
-                src="<?php echo esc_url($template_uri . '/assets/images/fb_logo.webp'); ?>"
-                alt="Facebook"
+                src="<?php echo esc_url($template_uri . '/assets/images/fb_logo-96.webp'); ?>"
+                width="96" height="96" style="width:auto" alt="Facebook"
                 loading="lazy"
                 decoding="async">
         </a>

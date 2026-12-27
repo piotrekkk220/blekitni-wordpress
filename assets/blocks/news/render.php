@@ -33,9 +33,6 @@ $archive_url = $archive_page_id ? get_permalink($archive_page_id) : home_url('/'
                     <?php
                     $query->the_post();
                     $title = get_the_title();
-                    $image_url = get_the_post_thumbnail_url(get_the_ID(), 'large');
-                    $image_url =
-                        $image_url ?: get_template_directory_uri() . '/assets/images/default-news.jpeg';
                     $classes = ['news-card'];
 
                     if (1 === $index) {
@@ -52,14 +49,17 @@ $archive_url = $archive_page_id ? get_permalink($archive_page_id) : home_url('/'
     implode(' ', $classes),
 ); ?>">
                         <?php blekitni_news_badges(get_the_ID()); ?>
-                        <img
-                            class="news-card-image"
-                            src="<?php echo esc_url($image_url); ?>"
-                            alt="<?php echo esc_attr($title); ?>"
-                            loading="<?php echo 1 === $index ? 'eager' : 'lazy'; ?>"
-                            decoding="async"
-                            <?php echo 1 === $index ? 'fetchpriority="high"' : ''; ?>
-                        >
+                        <?php if (has_post_thumbnail()): ?>
+                            <?php echo get_the_post_thumbnail(get_the_ID(), 'large', [
+                                'class' => 'news-card-image',
+                                'alt' => '',
+                                'loading' => 'lazy',
+                                'decoding' => 'async',
+                                'sizes' => '(max-width: 680px) 95vw, (max-width: 1100px) 45vw, 480px',
+                            ]); ?>
+                        <?php else: ?>
+                            <img class="news-card-image" src="<?php echo esc_url(get_theme_file_uri('assets/images/default-news.jpeg')); ?>" alt="" loading="lazy" decoding="async">
+                        <?php endif; ?>
                         <div class="news-card-content">
                             <span class="news-date"><i class="far fa-calendar-alt" aria-hidden="true"></i><?php echo esc_html(
                                 get_the_date('j F Y'),

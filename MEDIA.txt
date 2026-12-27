@@ -8,3 +8,9 @@ assets/images/tlo1.webp
 assets/images/tlo2.webp
 assets/images/wejherowo_logo.webp
 assets/images/sponsors/gmina-wejherowo.png
+assets/images/brazowy_certyfikat-144.webp
+assets/images/fb_logo-96.webp
+assets/images/tlo1-1440.webp
+assets/images/tlo1-960.webp
+assets/images/tlo2-1440.webp
+assets/images/tlo2-960.webp
