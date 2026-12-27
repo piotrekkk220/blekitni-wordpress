@@ -2,6 +2,10 @@
 
 A football academy theme that brings training times, staff and club news together on the team page and connects the site to a WooCommerce shop.
 
+## Live demo
+
+[Open the public demo](https://blekitniwejherowo.zevoristudio.pl/) · [Screenshots](#screenshots)
+
 ## Project preview
 
 [Desktop](docs/desktop.jpg) · [Mobile](docs/mobile.jpg) · [Team page](docs/team.jpg) · [Block editor](docs/editor.jpg)
@@ -47,14 +51,23 @@ Each team and product has a description based on its name. The theme generates O
 
 ## Performance
 
-Lighthouse 13.9.1 · 27 December 2026 · Local WordPress test site
+[Demo homepage](https://blekitniwejherowo.zevoristudio.pl/) · 27 December 2026
+
+### Google PageSpeed Insights
+
+| Report | Performance | Accessibility | Best practices | SEO |
+| --- | ---: | ---: | ---: | ---: |
+| [Mobile](https://pagespeed.web.dev/analysis/https-blekitniwejherowo-zevoristudio-pl/hie29lgv0zb6bxcd8bwoci?form_factor=mobile) | 99 | 100 | 100 | 100 |
+| [Desktop](https://pagespeed.web.dev/analysis/https-blekitniwejherowo-zevoristudio-pl/hie29lgv0zb6bxcd8bwoci?form_factor=desktop) | 100 | 100 | 100 | 100 |
+
+### Lighthouse CLI 13.9.1
 
 | Device | Performance | Accessibility | Best practices | SEO | LCP | CLS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mobile | 75 | 100 | 96 | 100 | 5.4 s | 0.005 |
-| Desktop | 97 | 100 | 96 | 100 | 1.1 s | 0.005 |
+| Mobile | 96 | 100 | 100 | 100 | 2.2 s | 0 |
+| Desktop | 94 | 100 | 100 | 100 | 0.4 s | 0.021 |
 
-These scores cover a minimal local WordPress installation with default content and missing club media. A populated site will load different resources. PageSpeed Insights requires a public URL for this theme.
+Each tool measured the public homepage separately, one site at a time. These lab scores can vary with the test environment and network conditions.
 
 ## Installation
 
