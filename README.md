@@ -2,9 +2,11 @@
 
 A football academy theme that brings training times, staff and club news together on the team page and connects the site to a WooCommerce shop.
 
-## Live demo
+## Project preview
 
-[Open in LocalWP](http://blekitni.local/) · Requires the matching local site. The screenshots below work directly on GitHub.
+[Desktop](docs/desktop.jpg) · [Mobile](docs/mobile.jpg) · [Team page](docs/team.jpg) · [Block editor](docs/editor.jpg)
+
+This repository contains an independent WordPress implementation. The screenshots show a populated installation.
 
 ## Technologies
 
@@ -45,14 +47,22 @@ Each team and product has a description based on its name. The theme generates O
 
 ## Performance
 
-- [ ] Lighthouse — add a dated screenshot with the URL and device profile.
-- [ ] PageSpeed Insights — add the measurement date, public URL and mobile and desktop screenshots.
+Lighthouse 13.9.1 · 27 December 2026 · Local WordPress test site
+
+| Device | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 75 | 100 | 96 | 100 | 5.4 s | 0.005 |
+| Desktop | 97 | 100 | 96 | 100 | 1.1 s | 0.005 |
+
+These scores cover a minimal local WordPress installation with default content and missing club media. A populated site will load different resources. PageSpeed Insights requires a public URL for this theme.
 
 ## Installation
 
 Start with a local WordPress installation. Place the theme files under `wp-content/themes` and activate the theme after setup. Use the folder `blekitni-premium`. Install Custom Post Type UI, Advanced Custom Fields and WooCommerce. Register `druzyny` and `trenerzy`, then add an ACF relationship field `trenerzy_druzyny` to teams returning coach posts. Add pages, menus and sample content. Compiled assets are included. For development run `npm ci`, `npm run build` and `npm run check` with PHP on PATH. The import test uses a text fixture to check file mapping. Live migrations and bulk imports are excluded.
 
 The repository excludes the database, user uploads, credentials and site configuration. See [MEDIA.txt](MEDIA.txt) for media omitted from this source package. Supply licensed replacements at those paths to reproduce the populated demo.
+
+Set a static homepage under **Settings → Reading** and insert the Błękitni hero block. An empty page also triggers the default hero.
 
 ## Manual check
 
