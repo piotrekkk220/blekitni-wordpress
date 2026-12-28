@@ -111,7 +111,7 @@
  ); ?>">Polityka prywatności</a></span>
             </div>
             <div class="footer-author">
-                <span>Projekt i wykonanie: <a href="https://zevoristudio.pl/" target="_blank" rel="noopener noreferrer">Zevori Studio</a></span>
+                <span>Projekt i wykonanie: <a href="https://github.com/piotrekkk220" target="_blank" rel="noopener noreferrer">Piotr Okonek</a></span>
             </div>
         </div>
     </div>
